@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portofolio | Davin Cornelius</title>
+    <style>
+        :root {
+            --primary: #1d4ed8;
+            --primary-dark: #1e3a8a;
+            --primary-light: #eff6ff;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: #e2e8f0;
+            --radius: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1040px;
+            margin: 0 auto;
+        }
+
+        /* Navbar */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 72px 0 56px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 0.8fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: 2.3rem;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 1.05rem;
+            margin-bottom: 28px;
+            max-width: 580px;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 22px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .hero-photo {
+            display: flex;
+            justify-content: center;
+        }
+
+        .avatar-box {
+            width: 230px;
+            height: 230px;
+            border-radius: 24px;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            font-weight: 700;
+            box-shadow: 0 14px 30px rgba(29, 78, 216, 0.16);
+            border: 4px solid var(--surface);
+        }
+
+        .avatar-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Section General */
+        section {
+            padding: 56px 0;
+        }
+
+        .section-header {
+            margin-bottom: 32px;
+        }
+
+        .section-header h2 {
+            font-size: 1.75rem;
+            margin-bottom: 8px;
+        }
+
+        .section-header p {
+            color: var(--muted);
+        }
+
+        /* Tentang Saya - 3 Cards */
+        .cards-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+        }
+
+        .card-icon {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        /* Proyek Unggulan */
+        .project-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+        }
+
+        .project-banner {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #ffffff;
+            padding: 28px 32px;
+        }
+
+        .project-meta {
+            font-size: 0.85rem;
+            opacity: 0.85;
+            margin-bottom: 6px;
+        }
+
+        .project-banner h3 {
+            font-size: 1.45rem;
+        }
+
+        .project-body {
+            padding: 28px 32px;
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 32px;
+        }
+
+        .project-body p {
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+
+        .project-list {
+            padding-left: 18px;
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        .project-list li {
+            margin-bottom: 8px;
+        }
+
+        .role-box {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .role-box h4 {
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+
+        /* Skills */
+        .skills-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 9px 16px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        /* Kontak */
+        .contact-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px;
+            text-align: center;
+        }
+
+        .contact-box h2 {
+            margin-bottom: 10px;
+        }
+
+        .contact-box p {
+            color: var(--muted);
+            max-width: 520px;
+            margin: 0 auto 24px;
+        }
+
+        .contact-box .btn-group {
+            justify-content: center;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 24px 0;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-top: 24px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+
+            .hero-grid,
+            .cards-3,
+            .project-body {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding-top: 44px;
+            }
+
+            .hero h1 {
+                font-size: 1.85rem;
+            }
+
+            .nav-links {
+                gap: 14px;
+                font-size: 0.88rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <div class="container nav">
+            <a href="#" class="brand">Portofolio<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#tentang">Tentang</a></li>
+                <li><a href="#proyek">Proyek</a></li>
+                <li><a href="#keahlian">Keahlian</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <span class="badge">Mahasiswa Teknologi Informasi</span>
+                <h1>Halo, Saya Davin Cornelius</h1>
+                <p>
+                    Saya adalah mahasiswa Program Studi Teknologi Informasi di Pradita University
+                    yang berfokus pada pengembangan aplikasi web, pengelolaan basis data, serta
+                    penyajian solusi digital yang rapi dan mudah dipahami.
+                </p>
+                <div class="btn-group">
+                    <a href="#tentang" class="btn btn-primary">Kenali Saya</a>
+                    <a href="https://github.com/davincornelius22" target="_blank" rel="noopener"
+                        class="btn btn-outline">Kunjungi GitHub</a>
+                </div>
+            </div>
+
+            <div class="hero-photo">
+                <div class="avatar-box" id="avatarContainer">
+                    <!-- Ganti src dengan nama file fotomu (misal: foto.jpg) di folder yang sama -->
+                    <img src="foto.jpg" alt="Foto profil Davin Cornelius"
+                        onerror="document.getElementById('avatarContainer').textContent='DC';" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Saya -->
+    <section id="tentang">
+        <div class="container">
+            <div class="section-header">
+                <h2>Tentang Saya</h2>
+                <p>Tertarik membangun aplikasi yang fungsional, terstruktur, dan bermanfaat bagi pengguna.</p>
+            </div>
+
+            <div class="cards-3">
+                <div class="card">
+                    <div class="card-icon">💻</div>
+                    <h3>Minat Saya</h3>
+                    <p>
+                        Pengembangan aplikasi web full-stack, perancangan sistem informasi, dan
+                        media edukasi digital berbasis teknologi.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🧩</div>
+                    <h3>Fokus Belajar</h3>
+                    <p>
+                        Memperdalam HTML, CSS, JavaScript/TypeScript, PHP, Python, dan manajemen
+                        database relasional melalui proyek kuliah maupun kolaborasi tim.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🎯</div>
+                    <h3>Tujuan Saya</h3>
+                    <p>
+                        Menghasilkan karya perangkat lunak dan publikasi digital yang terukur,
+                        mudah digunakan, serta siap dikembangkan lebih lanjut.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proyek Unggulan -->
+    <section id="proyek">
+        <div class="container">
+            <div class="section-header">
+                <h2>Proyek Unggulan</h2>
+                <p>Dokumentasi proyek kolaborasi dan pengembangan aplikasi selama perkuliahan.</p>
+            </div>
+
+            <div class="project-card">
+                <div class="project-banner">
+                    <div class="project-meta">Kelompok 1 Teknologi Informasi • 2026</div>
+                    <h3>KawalUangKita — Transparansi Anggaran Negara</h3>
+                </div>
+
+                <div class="project-body">
+                    <div>
+                        <p>
+                            Proyek studi kasus Pendidikan Kewarganegaraan yang mengangkat tema
+                            <strong>"Transparansi Anggaran Negara: Pengawasan Partisipatif Mahasiswa IT terhadap Celah
+                                Penyelewengan APBN Melalui Media Web"</strong>.
+                        </p>
+                        <ul class="project-list">
+                            <li><strong>Video Explainer Animasi 2D:</strong> Penyampaian alur pengawasan anggaran publik
+                                secara visual dan ringkas.</li>
+                            <li><strong>Portal Informasi Kelompok:</strong> Publikasi artikel kajian, proposal, laporan,
+                                dan dokumentasi tim.</li>
+                            <li><strong>Pengembangan Web Lainnya:</strong> Membangun aplikasi kantin digital
+                                <em>KantinQ</em> dan sistem <em>Washly Laundry</em>.</li>
+                        </ul>
+                        <a href="https://github.com/davincornelius22" target="_blank" rel="noopener"
+                            class="btn btn-primary">Lihat Repositori GitHub</a>
+                    </div>
+
+                    <div class="role-box">
+                        <h4>Peran Saya dalam Proyek</h4>
+                        <p>
+                            Berperan dalam produksi video explainer animasi 2D <em>Transparansi Anggaran Negara</em>,
+                            penyusunan narasi konten edukatif, serta integrasi materi ke dalam ekosistem publikasi
+                            digital kelompok.
+                        </p>
+                        <div class="skills-wrap">
+                            <span class="skill-tag">Produksi Video Edukasi</span>
+                            <span class="skill-tag">Penyusunan Konten</span>
+                            <span class="skill-tag">Web Development</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Keahlian -->
+    <section id="keahlian">
+        <div class="container">
+            <div class="section-header">
+                <h2>Keahlian &amp; Alat</h2>
+                <p>Teknologi dan perangkat lunak yang digunakan dalam pengembangan proyek.</p>
+            </div>
+
+            <div class="skills-wrap">
+                <span class="skill-tag">HTML5 &amp; CSS3</span>
+                <span class="skill-tag">JavaScript / TypeScript</span>
+                <span class="skill-tag">React &amp; Vite</span>
+                <span class="skill-tag">PHP &amp; MySQL</span>
+                <span class="skill-tag">Python (Data Analysis)</span>
+                <span class="skill-tag">Git &amp; GitHub</span>
+                <span class="skill-tag">UI Layout &amp; Wireframing</span>
+                <span class="skill-tag">CapCut &amp; Media Explainer</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak">
+        <div class="container">
+            <div class="contact-box">
+                <h2>Mari Terhubung</h2>
+                <p>
+                    Tertarik berdiskusi mengenai pengembangan web, kolaborasi proyek tugas,
+                    atau sekadar bertukar pikiran? Silakan hubungi melalui tautan berikut.
+                </p>
+                <div class="btn-group">
+                    <a href="mailto:davin.cornelius@student.pradita.ac.id" class="btn btn-primary">Kirim Email</a>
+                    <a href="https://github.com/davincornelius22" target="_blank" rel="noopener"
+                        class="btn btn-outline">GitHub (@davincornelius22)</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            &copy; 2026 Davin Cornelius — Teknologi Informasi, Pradita University.
+        </div>
+    </footer>
+
+</body>
+
+</html>
